@@ -129,7 +129,7 @@ jobs:
             ## Requirements
 
             - WordPress 6.0 or higher
-            - PHP 8.0 or higher
+            - PHP 8.3 or higher
           files: |
             remove-inactive-users-${{ steps.get_version.outputs.version }}.zip
           draft: false

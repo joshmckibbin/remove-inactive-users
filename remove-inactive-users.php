@@ -6,7 +6,7 @@
  * Author: Josh Mckibbin
  * Author URI: https://josh.mckibb.in
  * Requires at least: 6.0
- * Requires PHP: 8.2
+ * Requires PHP: 8.3
  * License: MIT
  * License URI: https://opensource.org/licenses/MIT
  *

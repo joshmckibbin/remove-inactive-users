@@ -3,6 +3,7 @@ Contributors: Josh Mckibbin
 Tags: users, inactive, cleanup, admin
 Requires at least: 6.0
 Tested up to: 7.0
+Requires PHP: 8.3
 Stable tag: 3.0.6
 License: MIT
 License URI: https://opensource.org/licenses/MIT
