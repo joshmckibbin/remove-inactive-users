@@ -1,9 +1,11 @@
 {
   "name": "remove-inactive-users",
   "scripts": {
-    "changelog": "git-cliff -o CHANGELOG.md"
+    "changelog": "git-cliff -o CHANGELOG.md",
+    "prepare": "lefthook install"
   },
   "devDependencies": {
-    "git-cliff": "^2.13.1"
+    "git-cliff": "^2.13.1",
+    "lefthook": "^2.3.3"
   }
 }

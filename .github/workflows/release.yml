@@ -59,6 +59,10 @@ jobs:
             --exclude='package.json' \
             --exclude='package-lock.json' \
             --exclude='phpcs.xml' \
+            --exclude='composer.json' \
+            --exclude='composer.lock' \
+            --exclude='vendor/' \
+            --exclude='lefthook.yml' \
             ./ /tmp/remove-inactive-users/
           
           # Create ZIP file

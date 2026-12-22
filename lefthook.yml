@@ -1,0 +1,27 @@
+# Git hooks, installed by `npm install` (the "prepare" script runs `lefthook install`).
+# phpcs comes from `composer install`.
+# Skip once with `LEFTHOOK=0 git commit ...` or `git commit --no-verify`.
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: phpcs
+      glob: "*.php"
+      exclude:
+        - "vendor/**"
+      run: vendor/bin/phpcs {staged_files}
+
+    - name: js-syntax
+      # No linter for the hand-written vanilla JS; just make sure it parses.
+      glob: "admin/*.js"
+      run: node --check {staged_files}
+
+commit-msg:
+  jobs:
+    - name: conventional-commit
+      # Conventional commit types (git-cliff's defaults); merge and fixup commits pass through.
+      run: |
+        head -n1 {1} | grep -qE '^(feat|fix|docs?|perf|refactor|style|test|chore|ci|build|revert)(\([^)]+\))?!?: .+|^(Merge|Revert|fixup!|squash!|amend!) ' || {
+          echo "Commit message must start with a conventional type, e.g. 'fix: ...' or 'feat(cron): ...'"
+          exit 1
+        }
